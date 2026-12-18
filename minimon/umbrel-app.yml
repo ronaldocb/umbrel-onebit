@@ -1,0 +1,30 @@
+manifestVersion: 1
+id: minimon
+name: Minimon
+tagline: Sites Monitoring
+icon: https://grtvbozgt2nv.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/strapi/favicon_8a5ceb4828.svg
+category: monitoring
+version: "1.1.1"
+port: 8007
+description: >-
+  Add your app's description here.
+
+
+  You can also add newlines!
+
+developer: Onebit
+website: https://onebit.com.br
+submitter: Onebit
+submission: https://git.onebit.com.br/onebit/minimon
+repo: https://git.onebit.com.br/onebit/minimon
+support: https://git.onebit.com.br/onebit/minimon/issues
+gallery:
+  - https://i.imgur.com/yyVG0Jb.jpeg
+  - https://i.imgur.com/yyVG0Jb.jpeg
+  - https://i.imgur.com/yyVG0Jb.jpeg
+releaseNotes: >-
+  Add what's new in the latest version of your app here.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

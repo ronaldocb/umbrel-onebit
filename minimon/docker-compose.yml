@@ -1,0 +1,59 @@
+version: "3.7"
+
+services:
+
+  app_proxy:
+    environment:
+      # The format here is: <app-id>_<docker-service-name>_1
+      APP_HOST: minimon_oauth2-proxy_1
+      APP_PORT: 8007
+    container_name: minimon_app_proxy_1
+
+  oauth2-proxy:
+    container_name: minimon_oauth2-proxy_1
+    image: >-
+      git.onebit.com.br/onebit/oauth2-proxy:7.15.6
+    ports: ["8007:80"]
+    environment:
+      TZ: "America/Sao_Paulo"
+      OAUTH2_PROXY_PROVIDER: "keycloak-oidc"
+      OAUTH2_PROXY_OIDC_ISSUER_URL: "${OAUTH2_PROXY_OIDC_ISSUER_URL}"
+      OAUTH2_PROXY_CLIENT_ID: "${OAUTH2_PROXY_CLIENT_ID}"
+      OAUTH2_PROXY_CLIENT_SECRET: "${OAUTH2_PROXY_CLIENT_SECRET}"
+      OAUTH2_PROXY_REDIRECT_URL: "${OAUTH2_PROXY_REDIRECT_URL}"
+      OAUTH2_PROXY_COOKIE_SECRET: "${OAUTH2_PROXY_COOKIE_SECRET}"
+      OAUTH2_PROXY_COOKIE_SECURE: "${OAUTH2_PROXY_COOKIE_SECURE:-false}"
+      OAUTH2_PROXY_CODE_CHALLENGE_METHOD: "S256"
+      OAUTH2_PROXY_SCOPE: "openid profile email"
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_UPSTREAMS: "http://minimon-app:3000"
+      OAUTH2_PROXY_HTTP_ADDRESS: "0.0.0.0:80"
+      OAUTH2_PROXY_COOKIE_REFRESH: "1h"
+      OAUTH2_PROXY_COOKIE_EXPIRE: "10h"
+      # Injeção de Headers
+      OAUTH2_PROXY_PASS_AUTHORIZATION_HEADER: "true" # Passa o ID Token no header 'Authorization'
+      OAUTH2_PROXY_SET_AUTHORIZATION_HEADER: "true"  # Garante que o header seja definido
+      OAUTH2_PROXY_PASS_ID_TOKEN: "true"             # Garante que o ID Token esteja na sessão
+      OAUTH2_PROXY_PASS_USER_HEADERS: "true" # sends X-Forwarded-User/Email/etc
+      OAUTH2_PROXY_PASS_ACCESS_TOKEN: "true" # forward access token if present
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true" # skip splash screen
+      OAUTH2_PROXY_SKIP_AUTH_ROUTES: "^/(api|files|health|images|js|css|fonts|sounds|codemirror|manifest.webmanifest)(/|$)" # skip auth for static files
+      OAUTH2_PROXY_ALLOWED_GROUPS: "role:${OAUTH2_PROXY_CLIENT_ID}:ACESSO" # MODELO DIRETO COM ROLE
+      OAUTH2_PROXY_PROVIDER_DISPLAY_NAME: "SSO"
+      OAUTH2_PROXY_FOOTER: "-"
+    restart: on-failure
+
+  minimon-app:
+    container_name: minimon_app_1
+    image: >-
+      git.onebit.com.br/onebit/minimon:1.1.1
+    environment:
+      PORT: 3000
+      SCREENSHOT_TIMEOUT_MS: 15000
+      MAX_CONCURRENT: 2
+      ALLOW_PRIVATE_IPS: "false"
+      PROXY_SERVER: ${PROXY_SERVER:-}
+      PROXY_USERNAME: ${PROXY_USERNAME:-}
+      PROXY_PASSWORD: ${PROXY_PASSWORD:-}
+    shm_size: 1gb
+    restart: on-failure
