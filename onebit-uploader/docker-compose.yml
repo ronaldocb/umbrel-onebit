@@ -5,11 +5,11 @@ services:
   app_proxy:
     environment:
       # The format here is: <app-id>_<docker-service-name>_1
-      APP_HOST: uploader_app_1
+      APP_HOST: uploader_server_1
       APP_PORT: 8000
     container_name: uploader_app_proxy_1
 
-  uploader-app:
+  uploader-server:
     image: >-
       ronaldocb/uploader:latest
     environment:
@@ -27,4 +27,4 @@ services:
           create_host_path: false
       - ${UMBREL_ROOT}/home/Uploads:/data/uploads
     restart: on-failure
-    container_name: transmission_server_1
+    container_name: uploader_server_1
