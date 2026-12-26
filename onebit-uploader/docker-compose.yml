@@ -20,11 +20,10 @@ services:
       - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-100}
     volumes:
       - type: bind
-        source: ${APP_DATA_ROOT}/uploads
+        source: /home/umbrel/umbrel/home/Uploads
         target: /data/uploads
         read_only: false
         bind:
           create_host_path: false
-      - ${UMBREL_ROOT}/home/Uploads:/data/uploads
     restart: on-failure
     container_name: uploader_server_1
