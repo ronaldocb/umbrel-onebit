@@ -1,0 +1,30 @@
+version: "3.7"
+
+services:
+
+  app_proxy:
+    environment:
+      # The format here is: <app-id>_<docker-service-name>_1
+      APP_HOST: uploader_app_1
+      APP_PORT: 8000
+    container_name: uploader_app_proxy_1
+
+  uploader-app:
+    image: >-
+      ronaldocb/onebit:latest
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - PORT="8000"
+      - UPLOAD_DIR=/data/uploads
+      - MAX_UPLOAD_MB="${MAX_UPLOAD_MB:-100}"
+    volumes:
+      - type: bind
+        source: ${APP_DATA_ROOT}/uploads
+        target: /data/uploads
+        read_only: false
+        bind:
+          create_host_path: false
+      - ${UMBREL_ROOT}/home/Uploads:/data/uploads
+    restart: on-failure
+    container_name: transmission_server_1

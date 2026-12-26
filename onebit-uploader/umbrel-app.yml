@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: onebit-uploader
+name: Uploader
+tagline: File Upload Service
+icon: https://grtvbozgt2nv.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/strapi/uploader_ff7b69984f.svg
+category: utilities
+version: "1.0.0"
+port: 8009
+description: >-
+  Sem interface de download: 
+  os arquivos ficam na pasta uploads do servidor. 
+developer: Onebit
+website: https://onebit.com.br
+submitter: Onebit
+submission: https://git.onebit.com.br/onebit/uploader
+repo: https://git.onebit.com.br/onebit/uploader
+support: https://git.onebit.com.br/onebit/uploader/issues
+gallery:
+  - https://grtvbozgt2nv.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/strapi/uploader_galery1_11a6919d4a.png
+releaseNotes: >-
+  First release.
+dependencies: []
+path: "https://uploader.onebit.com.br"
+defaultUsername: ""
+defaultPassword: ""
