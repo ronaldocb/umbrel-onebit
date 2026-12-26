@@ -11,7 +11,7 @@ services:
 
   uploader-app:
     image: >-
-      ronaldocb/onebit:latest
+      ronaldocb/uploader:latest
     environment:
       - PUID=1000
       - PGID=1000
