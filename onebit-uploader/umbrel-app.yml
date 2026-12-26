@@ -4,7 +4,7 @@ name: Uploader
 tagline: File Upload Service
 icon: https://grtvbozgt2nv.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/strapi/uploader_ff7b69984f.svg
 category: utilities
-version: "1.0.0"
+version: "1.0.1"
 port: 8009
 description: >-
   Sem interface de download: 
