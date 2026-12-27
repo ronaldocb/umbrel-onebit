@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: onebit-cashbook
+name: Cashbook 
+tagline: Controle de Caixa
+icon: https://grtvbozgt2nv.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/strapi/cashbook_466df8b218.svg
+category: finance
+version: "1.0.0"
+port: 8003
+description: >-
+  Cashbook - Planejamento financeiro
+  O pró-labore é estimado como percentual da nota do mês anterior. 
+  O DAS usa essa mesma nota e a alíquota efetiva do Anexo III, calculada pelo RBT12 disponível. 
+  O fator R exibido é uma estimativa de folha/receita com os dados salvos. 
+  Confira os valores com seu contador antes do recolhimento. 
+developer: Onebit
+website: https://onebit.com.br
+submitter: Onebit
+submission: https://git.onebit.com.br/onebit/cashbook
+repo: https://git.onebit.com.br/onebit/cashbook
+support: https://git.onebit.com.br/onebit/cashbook/issues
+gallery:
+releaseNotes: >-
+  First release.
+dependencies: []
+path: "https://cashbook.onebit.com.br"
+defaultUsername: ""
+defaultPassword: ""

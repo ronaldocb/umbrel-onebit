@@ -1,0 +1,61 @@
+version: "3.7"
+
+services:
+
+  app_proxy:
+    environment:
+      # The format here is: <app-id>_<docker-service-name>_1
+      APP_HOST: cashbook_server_1
+      APP_PORT: 3000
+    container_name: cashbook_app_proxy_1
+
+  cashbook_server:
+    image: >-
+      git.onebit.com.br/onebit/cashbook:1.5.1
+    depends_on:
+      cashbook_postgres:
+        condition: service_healthy
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: America/Sao_Paulo
+      #DATABASE
+      DATABASE_HOST: cashbook_postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: cashbook
+      DATABASE_USERNAME: cashbookusr
+      DATABASE_PASSWORD: cashbookpwd     
+      #API PDF
+      BOLETO_API_URL: http://cashbook_boleto-api:8000/extract
+      #EMAIL
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM}
+      SMTP_REPLYTO: ${SMTP_REPLYTO}
+    restart: on-failure
+    container_name: cashbook_server_1
+
+  cashbook_postgres:
+    image: >-
+      docker.io/postgres:18-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cashbookusr -d cashbook"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    volumes:
+      - cashbook-data:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: cashbook
+      POSTGRES_USER: cashbookusr
+      POSTGRES_PASSWORD: cashbookpwd
+    restart: on-failure
+    container_name: cashbook_postgres_1
+
+  cashbook_boleto-api:
+    image: >-
+      git.onebit.com.br/onebit/boleto-api:1.0.0
+    restart: on-failure
+    container_name: cashbook_boleto-api_1
