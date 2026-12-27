@@ -19,6 +19,7 @@ submission: https://git.onebit.com.br/onebit/cashbook
 repo: https://git.onebit.com.br/onebit/cashbook
 support: https://git.onebit.com.br/onebit/cashbook/issues
 gallery:
+  - https://grtvbozgt2nv.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/strapi/cashbook_screen1_62e497097e.png
 releaseNotes: >-
   First release.
 dependencies: []
