@@ -12,12 +12,11 @@ services:
   cashbook_server:
     image: >-
       git.onebit.com.br/onebit/cashbook:1.5.1
+    user: '1000:1000'
     depends_on:
       cashbook_postgres:
         condition: service_healthy
     environment:
-      PUID: 1000
-      PGID: 1000
       TZ: America/Sao_Paulo
       #DATABASE
       DATABASE_HOST: cashbook_postgres
@@ -40,22 +39,24 @@ services:
   cashbook_postgres:
     image: >-
       docker.io/postgres:18-alpine
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cashbookusr -d cashbook"]
-      interval: 5s
-      timeout: 3s
-      retries: 12
+    user: '1000:1000'
+    restart: on-failure
     volumes:
-      - cashbook-data:/var/lib/postgresql
+      - type: bind
+        source: ${APP_DATA_ROOT}/db
+        target: /var/lib/postgresql
+        read_only: false
+        bind:
+          create_host_path: false
     environment:
       POSTGRES_DB: cashbook
       POSTGRES_USER: cashbookusr
       POSTGRES_PASSWORD: cashbookpwd
-    restart: on-failure
     container_name: cashbook_postgres_1
 
   cashbook_boleto-api:
     image: >-
       git.onebit.com.br/onebit/boleto-api:1.0.0
+    user: '1000:1000'
     restart: on-failure
     container_name: cashbook_boleto-api_1
